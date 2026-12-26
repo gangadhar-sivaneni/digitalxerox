@@ -90,8 +90,8 @@ User Tracks Order
 | **Version Control**        | Git, GitHub                                                      |
 | **Domain Provider**        | .tech                                                            |
 | **Domain**                 | `gangadharsivaneni.tech`                                         |
-| **Design**                 | Claude                                                           |
-| **AI Tools / Models**      | GPT-5.6, Kiro, BigPickle, Claude 5.1, Gemini, DeepSeek, Nemotron |
+| **Design**                 | Gangadhar Sivaneni                                                |
+| **AI Tools / Models**      | GPT-5.6, Kiro, BigPickle, Gemini, DeepSeek, Nemotron |
 
 ---
 
@@ -286,12 +286,11 @@ AI tools and models were used during different stages of development, design, de
 * GPT-5.6
 * Kiro
 * BigPickle
-* Claude 5.1
 * Gemini
 * DeepSeek
 * Nemotron
 
-**UI/UX and design:** Claude
+**UI/UX and design:** Gangadhar Sivaneni
 
 ---
 
