@@ -52,7 +52,7 @@ export function PricingPage() {
             <tbody>
               {rules.map((r) => (
                 <tr key={r.id}>
-                  <td>{r.paper} · {r.colorMode === "bw" ? "Black &amp; White" : "Colour"}</td>
+                  <td>{r.paper} · {r.colorMode === "bw" ? "Black & White" : "Colour"}</td>
                   <td className="r mono">
                     {editingRule?.id === r.id ? (
                       <input

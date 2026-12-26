@@ -1,6 +1,6 @@
 import type { Session } from "../../types";
 
-const SESSION_KEY = "digitalxerox_session";
+import { SESSION_STORAGE_KEY as SESSION_KEY } from "../../constants";
 
 export function loadSession(): Session | null {
   try {

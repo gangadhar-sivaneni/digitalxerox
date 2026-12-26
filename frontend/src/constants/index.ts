@@ -1,6 +1,6 @@
 import type { OrderStatus, PaymentStatus, Role } from "../types";
 
-export const SESSION_STORAGE_KEY = "dx.session.v1";
+export const SESSION_STORAGE_KEY = "digitalxerox_session";
 
 export const ROLE_LABEL: Record<Role, string> = {
   STUDENT: "Student",
