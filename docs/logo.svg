@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Digital Xerox logo">
+  <rect width="120" height="120" rx="26" fill="#1E3AD6"/>
+  <path d="M38 24h32l18 18v54H38z" fill="#fff"/>
+  <path d="M70 24v18h18z" fill="#AFBBF2"/>
+  <path d="M48 56h30M48 68h30M48 80h18" stroke="#1E3AD6" stroke-width="6" stroke-linecap="round"/>
+</svg>

@@ -1,312 +1,190 @@
-# 🖨️ Printly — Digital Document Printing Management System
+<div align="center">
 
-**Printly** is a digital document printing management system designed to simplify and digitize the complete printing workflow. It enables users to upload documents, configure printing requirements, place print requests, make payments, and track their orders through a centralized platform.
+<img src="docs/logo.svg" width="104" alt="Digital Xerox logo">
 
-The system provides dedicated interfaces for **Users, Staff, and Administrators**, allowing each role to perform specific tasks. Staff can efficiently process incoming print requests and access uploaded files, while administrators can manage available printing products/services and their pricing.
+# Digital Xerox
 
----
+**Print before you arrive.** A campus print and stationery ordering system for students, counter staff and shop admins.
 
-## 🚀 Key Features
+![React](https://img.shields.io/badge/React-18-20232A?logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-20%2B-5FA04E?logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express-5-000000?logo=express&logoColor=white)
+![Razorpay](https://img.shields.io/badge/Razorpay-payments-0C2451?logo=razorpay&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/License-MIT-1E3AD6)](LICENSE)
 
-### 👤 User
+[Features](#-features) · [Screenshots](#-screenshots) · [Quick start](#-quick-start) · [API](#-api-overview) · [Deployment](#-deployment)
 
-* User authentication and role-based access
-* Upload documents for printing
-* Support for PDF and image files
-* Select printing requirements
-* Place printing requests
-* View and track order status
-* Online card payment
-* Cash-at-counter payment
+<img src="docs/screenshots/landing.png" alt="Digital Xerox landing page: Print before you arrive, with a sample order token" width="100%">
 
-### 👨‍💼 Staff
+</div>
 
-* View incoming printing requests
-* Access uploaded documents and images
-* Preview submitted files
-* Process and manage print requests
-* Update order status
-* Save uploaded image files locally when required
+## 💡 The problem
 
-### 🔐 Administrator
+College print counters are slow because everything happens in person: handing over a file, explaining the settings, paying, then waiting. Digital Xerox moves all of that online. A student uploads, configures and pays from their seat, gets a **token**, and walks to the counter only when the order is **ready**.
 
-* Manage printing products/services
-* Add new printing products
-* Edit existing products
-* Remove products
-* Add or update product prices
-* Manage the available printing options dynamically
+## ✨ Features
 
----
+### 🎓 Students
+- Upload **PDF, DOCX, JPG or PNG** files, up to 10 documents in one order
+- Set copies, **A4 / A3**, black and white or colour, single or double-sided, and a page range
+- PDF page counts are read from the file, and the price is calculated on the server
+- Add **stationery** (pens, notebooks, record books) to the same order
+- Pay online through Razorpay, or choose **cash at counter**
+- Live queue, estimated ready time, notifications and order history
 
-## 🔄 System Workflow
+### 🧑‍💼 Counter staff
+- Live queue with search and status filters
+- Preview uploaded documents before printing
+- Move orders from **Received → Processing → Ready → Completed**, or reject with a reason
+- Verify cash payments at the counter
 
-```text
-User
-  │
-  ▼
-Upload Document
-  │
-  ▼
-Select Printing Requirements
-  │
-  ▼
-Place Print Request
-  │
-  ▼
-Choose Payment Method
-  │
-  ├──► Card Payment
-  │
-  └──► Cash at Counter
-  │
-  ▼
-Staff Receives Request
-  │
-  ▼
-Staff Processes Order
-  │
-  ▼
-Order Status Updated
-  │
-  ▼
-User Tracks Order
+### 🛠️ Admin
+- Dashboard with orders, revenue, turnaround time, rejection rate and orders by hour
+- Edit printing rates and manage stationery products and stock
+- Manage staff accounts and reset their passwords
+- Audit log of admin actions
+
+## 📸 Screenshots
+
+| Upload and configure | Staff queue |
+| :---: | :---: |
+| <img src="docs/screenshots/student-upload.png" alt="Document upload step"> | <img src="docs/screenshots/staff-queue.png" alt="Staff queue with order tokens"> |
+| **Student dashboard** | **Admin overview** |
+| <img src="docs/screenshots/student-dashboard.png" alt="Student dashboard with an active order"> | <img src="docs/screenshots/admin-overview.png" alt="Admin overview with orders and service mix"> |
+
+<sub>Captured from a local run with sample orders.</sub>
+
+## 🔄 How an order flows
+
+```mermaid
+flowchart LR
+  A[Upload file] --> B[Choose print settings]
+  B --> C[Server calculates price]
+  C --> D{Payment}
+  D -->|Razorpay| E[Token issued]
+  D -->|Cash at counter| E
+  E --> F[Received] --> G[Processing] --> H[Ready] --> I[Completed]
 ```
 
----
+## 🧱 Architecture
 
-## 🛠️ Tech Stack
-
-| Category                   | Technologies                                                     |
-| -------------------------- | ---------------------------------------------------------------- |
-| **Frontend**               | HTML5, CSS3, JavaScript                                          |
-| **Backend**                | Node.js, Express.js                                              |
-| **Database**               | PostgreSQL                                                       |
-| **Cloud Platform**         | Amazon Web Services (AWS)                                        |
-| **Container Registry**     | Amazon Elastic Container Registry (Amazon ECR)                   |
-| **Application Deployment** | Amazon Elastic Container Service (Amazon ECS)                    |
-| **File Storage**           | Amazon Simple Storage Service (Amazon S3)                        |
-| **Payment Gateway**        | Razorpay                                                         |
-| **Version Control**        | Git, GitHub                                                      |
-| **Domain Provider**        | .tech                                                            |
-| **Domain**                 | `gangadharsivaneni.tech`                                         |
-| **Design**                 | Gangadhar Sivaneni                                                |
-| **AI Tools / Models**      | GPT-5.6, Kiro, BigPickle, Gemini, DeepSeek, Nemotron |
-
----
-
-## ☁️ Deployment Architecture
-
-The application is deployed using **AWS cloud infrastructure**.
-
-```text
-                    ┌──────────────┐
-                    │    Users     │
-                    └──────┬───────┘
-                           │
-                           ▼
-                    ┌──────────────┐
-                    │   Frontend   │
-                    └──────┬───────┘
-                           │
-                           ▼
-                    ┌──────────────┐
-                    │ Node.js /    │
-                    │ Express.js   │
-                    └──────┬───────┘
-                           │
-             ┌─────────────┼─────────────┐
-             ▼             ▼             ▼
-       ┌──────────┐  ┌──────────┐  ┌────────────┐
-       │PostgreSQL│  │   AWS S3 │  │  Razorpay  │
-       │ Database │  │  Storage │  │  Payments  │
-       └──────────┘  └──────────┘  └────────────┘
-                           ▲
-                           │
-                    ┌──────┴───────┐
-                    │   AWS ECS    │
-                    │  + Docker    │
-                    └──────┬───────┘
-                           ▲
-                           │
-                    ┌──────┴───────┐
-                    │   AWS ECR    │
-                    │ Docker Images│
-                    └──────────────┘
+```mermaid
+flowchart LR
+  UI[React + TypeScript SPA] -->|REST /api, JWT| API[Express + TypeScript API]
+  API --> DB[(JSON data store)]
+  API --> FS[(Uploaded documents on disk)]
+  API --> RZP[Razorpay or built-in simulator]
 ```
 
----
+| Layer | Technology |
+| --- | --- |
+| Frontend | React 18, TypeScript, Vite, React Router |
+| Backend | Node.js, Express 5, TypeScript, Zod, Multer, pdf-lib |
+| Security | JWT sessions, bcrypt password hashing, role-based routes, Helmet, rate limiting |
+| Payments | Razorpay, with an offline simulator for development |
+| Storage | File-based JSON database and a documents folder |
+| Testing | Vitest, Supertest, Testing Library |
 
-# 🧪 Testing Instructions
+## 🚀 Quick start
 
-## 1. User Login
+You need **Node.js 20 or newer**.
 
-* Use the **email addresses provided in the application specifically for testing**.
-* Select the appropriate user type and use its corresponding test email address.
+```bash
+git clone https://github.com/gangadhar-sivaneni/digitalxerox.git
+cd digitalxerox
 
-## 2. PDF Upload
+# Terminal 1: API on http://localhost:4000
+cd backend
+npm install
+npm run dev
 
-* Upload only **non-encrypted PDF files**.
-* **Encrypted/password-protected PDFs should not be uploaded.**
-
-## 3. Online Payment
-
-In the **Online Payment** tab, you can choose:
-
-* **Card Payment**
-* **Cash at Counter**
-
-### Test Card Details
-
-Use the following credentials for testing the card payment flow:
-
-```text
-Card Number: 4100 2800 0000 1007
-Expiry Date: Any future date
-CVV: Any number
+# Terminal 2: web app on http://localhost:5173
+cd frontend
+npm install
+npm run dev
 ```
 
-> ⚠️ These credentials are intended **only for testing purposes**.
+No database server and no payment keys are needed: sample data is created on first run and payments are simulated.
 
-## 4. Staff Tab
+### Demo accounts (local development)
 
-* **•** The **file preview loading time depends on the size of the uploaded document**. Larger documents may take slightly longer to preview.
-* **•** For **image file types only**, images can be saved locally using **Right Click → Save image as...**. This functionality applies only to image files.
+| Role | Email | Password |
+| --- | --- | --- |
+| Student | `gangadhar@mlrit.ac.in` | `demo1234` |
+| Staff | `scope@mlrit.ac.in` | `demo1234` |
+| Admin | `mlrit@mlrit.ac.in` | `demo1234` |
 
----
+> These accounts are for local use. Change or remove them before putting the app online.
 
-# 📁 Supported File Handling
+## ⚙️ Configuration
 
-The system supports document and image-based printing workflows.
+Copy `backend/.env.example` to `backend/.env`.
 
-### PDF Files
+| Variable | Purpose |
+| --- | --- |
+| `PORT` | API port, default `4000` |
+| `JWT_SECRET` | Secret used to sign sessions. **Set your own in production** |
+| `CORS_ORIGIN` | Frontend origin allowed to call the API |
+| `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` | Enable the real Razorpay gateway |
+| `RAZORPAY_MOCK` | `1` forces the simulator, `0` forces live mode |
+| `DB_FILE`, `DOC_STORAGE` | Where data and uploads are stored |
 
-* Upload non-encrypted PDFs.
-* Password-protected/encrypted PDFs should not be uploaded.
-* Preview loading time may vary depending on document size.
+## 🔌 API overview
 
-### Image Files
+All routes are under `/api`.
 
-* Images can be previewed through the Staff interface.
-* Staff can save images locally using the browser's **Save image as...** option.
+| Group | What it does |
+| --- | --- |
+| `/auth` | Register, log in, profile |
+| `/documents` | Upload, list and preview files |
+| `/orders` | Quote, create, pay and track orders |
+| `/payments` | Razorpay intent, verification and webhook |
+| `/queue` | Live queue status |
+| `/staff` | Staff queue, status changes, cash verification |
+| `/admin` | Overview, pricing, products, staff and audits |
 
----
+## 📁 Project structure
 
-# 👥 User Roles
+```text
+digitalxerox/
+├── backend/
+│   ├── src/        routes, services, data store, middleware
+│   └── test/       API and pricing tests
+└── frontend/
+    └── src/        app router, features (student, staff, admin), services
+```
 
-| Role      | Main Responsibilities                                                                |
-| --------- | ------------------------------------------------------------------------------------ |
-| **User**  | Upload documents, configure printing, place orders, make payments and track requests |
-| **Staff** | View, process and update printing requests                                           |
-| **Admin** | Manage printing products/services and their prices                                   |
+## ✅ Testing
 
----
+```bash
+cd backend && npm test && npm run build
+cd frontend && npm test && npm run build
+```
 
-# 💳 Payment Options
+## ☁️ Deployment
 
-Printly provides two payment methods:
+Build both apps with `npm run build`, serve `frontend/dist` as static files and run `backend` with `npm start`. Point `DB_FILE` and `DOC_STORAGE` at a persistent disk, otherwise data is lost on redeploy. See the [AWS EC2 deployment guide](AWS_EC2_DEPLOYMENT_GUIDE.md) and [local setup notes](LOCAL_SETUP.md).
 
-### Online Card Payment
+## 🗺️ Roadmap
 
-Users can complete payment through the integrated Razorpay payment gateway.
+- [ ] Move from the JSON store to PostgreSQL
+- [ ] Store uploads in object storage
+- [ ] Add CI for tests and builds
 
-### Cash at Counter
+## 🤝 Contributing
 
-Users can choose to pay at the counter instead of making an online payment.
+Issues and pull requests are welcome. Fork the repository, create a branch, run the tests and open a pull request.
 
----
+## 📄 License
 
-# 🔐 Security & Access
+Released under the [MIT License](LICENSE).
 
-The application uses **role-based access** to provide different functionality to Users, Staff, and Administrators. Document files are handled through the application's storage workflow, with uploaded files stored using cloud-based storage infrastructure.
+## 👤 Author
 
----
-
-# 🌐 Deployment
-
-**Domain:** `gangadharsivaneni.tech`
-
-The application is deployed using AWS services including:
-
-* Amazon ECS
-* Amazon ECR
-* Amazon S3
-* PostgreSQL
-* Docker
-
----
-
-# ☁️ Deploying on Render (demo)
-
-If the backend is deployed on Render, two things are easy to get wrong:
-
-## 1. Payments silently stay `PENDING` → revenue shows ₹0
-
-The backend runs the **built-in payment simulator** only when `RAZORPAY_MOCK=1`.
-If Render env vars contain Razorpay keys (`RAZORPAY_KEY_ID`/`RAZORPAY_KEY_SECRET`),
-the simulator switches OFF and the app creates *real* Razorpay test orders — which
-are usually abandoned in a demo, so orders remain `PENDING` and the Admin dashboard
-“Revenue” stays at zero.
-
-Fix: set the Render backend environment variable **`RAZORPAY_MOCK=1`** (keep the
-demo flow). To test the real gateway later, remove it and complete a test payment.
-
-## 2. Database “deletes itself” on every deploy
-
-The whole database (`storage/db.json`) and uploaded documents (`storage/documents`)
-are written to the instance’s **ephemeral disk**. Render’s free tier wipes that disk
-on every deploy/restart, so the app re-seeds from scratch each time.
-
-Fix — make the storage path persistent, one of:
-
-* **Render Persistent Disk (recommended, paid)** — attach a disk under
-  Service → Disks (e.g. mount point `/var/data`), then set backend env vars:
-  * `DB_FILE=/var/data/db.json`
-  * `DOC_STORAGE=/var/data/documents`
-* **AWS EC2 (EBS-backed)** — see `AWS_EC2_DEPLOYMENT_GUIDE.md`, which mounts a
-  persistent volume and points `DB_FILE`/`DOC_STORAGE` at it.
-
-The app already respects both env vars — storage is only lost because the disk
-itself is not persistent.
-
-## Bonus: correct “Today”/hour graphs on the Admin dashboard
-
-Render’s servers default to UTC. Set the backend environment variable
-**`TZ=Asia/Kolkata`** so the “today” window and the Orders-by-hour chart follow
-the shop’s clock instead of UTC.
+**Gangadhar Sivaneni** · [GitHub](https://github.com/gangadhar-sivaneni) · [LinkedIn](https://www.linkedin.com/in/gangadharsivaneni) · [Portfolio](https://www.gangadharsivaneni.tech/)
 
 ---
 
-# 🤖 AI-Assisted Development
-
-AI tools and models were used during different stages of development, design, debugging, ideation, and implementation.
-
-### Tools / Models Used
-
-* GPT-5.6
-* Kiro
-* BigPickle
-* Gemini
-* DeepSeek
-* Nemotron
-
-**UI/UX and design:** Gangadhar Sivaneni
-
----
-
-# 📌 Important Notes
-
-* Use only the **provided testing email addresses** when evaluating the application.
-* Do not upload encrypted or password-protected PDF files.
-* Large documents may require additional time to generate a preview.
-* Image saving through **Save image as...** is intended for image file types only.
-* The provided card details are for testing the payment flow only.
-
----
-
-# 👨‍💻 Project
-
-**Project:** Printly — Digital Document Printing Management System
-**Domain:** `gangadharsivaneni.tech`
-
-Built to provide a faster, centralized, and more efficient approach to digital printing management.
+<sub>**Keywords:** digital xerox, online print ordering, campus print shop, document printing management system, print queue, token system, stationery ordering, React, TypeScript, Vite, Node.js, Express, REST API, JWT authentication, role-based access, Razorpay integration, full-stack web application.</sub>
