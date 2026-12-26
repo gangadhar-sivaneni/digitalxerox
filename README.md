@@ -14,7 +14,7 @@
 ![Razorpay](https://img.shields.io/badge/Razorpay-payments-0C2451?logo=razorpay&logoColor=white)
 [![License: MIT](https://img.shields.io/badge/License-MIT-1E3AD6)](LICENSE)
 
-[Features](#-features) · [Screenshots](#-screenshots) · [Quick start](#-quick-start) · [API](#-api-overview) · [Deployment](#-deployment)
+[Live demo](https://kiroknights.gangadharsivaneni.tech/) · [Features](#-features) · [Screenshots](#-screenshots) · [Quick start](#-quick-start) · [API](#-api-overview) · [Deployment](#-deployment)
 
 <img src="docs/screenshots/landing.png" alt="Digital Xerox landing page: Print before you arrive, with a sample order token" width="100%">
 
